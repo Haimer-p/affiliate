@@ -4,24 +4,54 @@ type AffiliatePopupProps = {
   onAffiliateClick?: () => void;
 };
 
+function openAffiliateLink(
+  affiliateUrl: string,
+  onAffiliateClick?: () => void,
+): void {
+  onAffiliateClick?.();
+  window.open(affiliateUrl, "_blank", "noopener,noreferrer");
+}
+
 export default function AffiliatePopup({
   affiliateUrl,
   onClose,
   onAffiliateClick,
 }: AffiliatePopupProps) {
+  const handleOpen = () => openAffiliateLink(affiliateUrl, onAffiliateClick);
+
   return (
     <div
       data-testid="affiliate-popup"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/60 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="popup-title"
+      onClick={handleOpen}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleOpen();
+        }
+      }}
     >
-      <div className="relative w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-xl sm:p-8">
+      <div
+        data-testid="affiliate-popup-panel"
+        data-affiliate-url={affiliateUrl}
+        className="relative w-full max-w-sm cursor-pointer rounded-2xl bg-white p-6 text-center shadow-xl sm:p-8"
+        onClick={(event) => {
+          event.stopPropagation();
+          handleOpen();
+        }}
+        onKeyDown={(event) => event.stopPropagation()}
+        role="presentation"
+      >
         <button
           type="button"
-          onClick={onClose}
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-2xl leading-none text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+          onClick={(event) => {
+            event.stopPropagation();
+            onClose();
+          }}
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-2xl leading-none text-gray-400 hover:bg-gray-100 hover:text-gray-600"
           aria-label="Đóng popup"
         >
           ×
@@ -35,19 +65,15 @@ export default function AffiliatePopup({
         </h2>
 
         <p className="mb-6 text-base text-gray-600">
-          Click bên dưới để xem giá giảm hôm nay
+          Chạm bất kỳ đâu trên popup để xem giá giảm hôm nay
         </p>
 
-        <a
+        <span
           data-testid="affiliate-cta"
-          href={affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onAffiliateClick}
-          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-orange-600"
+          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-base font-semibold text-white"
         >
           Mở Shopee
-        </a>
+        </span>
       </div>
     </div>
   );
