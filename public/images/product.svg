@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Product placeholder">
+  <rect width="400" height="400" fill="#f3f4f6"/>
+  <rect x="80" y="120" width="240" height="160" rx="16" fill="#fb923c" opacity="0.25"/>
+  <circle cx="200" cy="200" r="48" fill="#f97316"/>
+  <text x="200" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#6b7280">San pham mau</text>
+</svg>
